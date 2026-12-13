@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rootVesMove" android:layout_width="match_parent" android:layout_height="match_parent">
+    <org.maplibre.android.maps.MapView android:id="@+id/mapView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <TextView android:id="@+id/cursorMapa" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center" android:gravity="center" android:text="+" android:textSize="40sp" android:textStyle="bold" android:textColor="#2563EB" android:visibility="gone" android:clickable="false" android:elevation="8dp" android:importantForAccessibility="no"/>
+    <!-- Controles sobre el mapa; el padding seguro se aplica desde MainActivity. -->
+    <LinearLayout android:id="@+id/controlesMapa" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:id="@+id/barraSelector" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/vm_surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageButton android:id="@+id/btnMenuSimulacion" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/vm_ic_menu" android:background="@android:color/transparent" android:contentDescription="Menú principal" android:padding="12dp"/>
+                <TextView android:id="@+id/txtSimulacion" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Consultando horario…" android:textColor="#334155" android:textSize="13sp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnOrigen" android:layout_width="match_parent" android:layout_height="48dp" android:text="Desde: Mi ubicación" android:textAllCaps="false"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/btnDestinoMapa" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="Destino en mapa" android:textAllCaps="false"/>
+                <Button android:id="@+id/btnIntercambiar" android:layout_width="wrap_content" android:layout_height="48dp" android:text="⇅" android:contentDescription="Intercambiar puntos"/>
+                <Button android:id="@+id/btnLimpiarPlan" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Limpiar" android:textAllCaps="false"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/filaBusqueda" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/vm_surface" android:elevation="6dp" android:padding="6dp">
+            <EditText android:id="@+id/etBuscar" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:background="@android:color/transparent" android:hint="Elegir destino" android:textColor="#0F172A" android:textColorHint="#64748B" android:paddingStart="12dp" android:singleLine="true" android:inputType="text" android:imeOptions="actionSearch"/>
+            <ImageButton android:id="@+id/btnLimpiarBusqueda" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/vm_control" android:src="@android:drawable/ic_menu_close_clear_cancel" android:contentDescription="Limpiar búsqueda" android:visibility="gone"/>
+            <ImageButton android:id="@+id/btnBuscar" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/vm_control" android:backgroundTint="#FFFFFF" android:src="@drawable/vm_ic_search" android:contentDescription="Buscar destino" android:padding="12dp" android:elevation="4dp" android:layout_marginBottom="8dp"/>
+        </LinearLayout>
+        <ScrollView android:id="@+id/scrollSugerencias" android:visibility="gone" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginTop="6dp" android:fillViewport="false">
+            <LinearLayout android:id="@+id/panelSugerencias" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/vm_surface" android:visibility="gone"/>
+        </ScrollView>
+        <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:orientation="vertical">
+            <ImageButton android:id="@+id/btnZoomMas" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/vm_control" android:backgroundTint="#FFFFFF" android:src="@drawable/vm_ic_plus" android:contentDescription="Aumentar zoom" android:padding="12dp" android:elevation="4dp" android:layout_marginBottom="8dp"/>
+            <ImageButton android:id="@+id/btnZoomMenos" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/vm_control" android:backgroundTint="#FFFFFF" android:src="@drawable/vm_ic_minus" android:contentDescription="Reducir zoom" android:padding="12dp" android:elevation="4dp" android:layout_marginBottom="8dp"/>
+            <ImageButton android:id="@+id/btnUbicacion" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/vm_control" android:backgroundTint="#FFFFFF" android:src="@drawable/vm_ic_location" android:contentDescription="Mi ubicación" android:padding="12dp" android:elevation="4dp" android:layout_marginBottom="8dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/vm_surface" android:elevation="6dp" android:padding="12dp">
+            <Button android:id="@+id/btnConfirmarPunto" android:layout_width="match_parent" android:layout_height="48dp" android:text="Confirmar ubicación" android:visibility="gone"/>
+            <Button android:id="@+id/btnCancelarPunto" android:layout_width="match_parent" android:layout_height="48dp" android:text="Cancelar" android:visibility="gone"/>
+            <Button android:id="@+id/btnRuta" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/vm_blue" android:backgroundTint="#2563EB" android:textColor="#FFFFFF" android:text="Cómo llegar" android:textAllCaps="false" android:visibility="visible"/>
+            <Button android:id="@+id/btnIniciarNavegacion" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/vm_blue" android:backgroundTint="#2563EB" android:textColor="#FFFFFF" android:text="Iniciar navegación" android:textAllCaps="false" android:visibility="gone"/>
+            <Button android:id="@+id/btnFinalizarNavegacion" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/vm_red" android:backgroundTint="#B91C1C" android:textColor="#FFFFFF" android:text="Finalizar navegación" android:textAllCaps="false" android:visibility="gone"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
